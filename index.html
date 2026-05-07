@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <section id="login-screen" class="screen">
+            <div class="content">
+                <h1>Student Management System</h1>
+                <div class="logo">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3429/3429149.png" alt="Graduation Cap and Books">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <label for="username" class="hidden">Username</label>
+                    <input type="text" id="username" placeholder="Username">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <label for="password" class="hidden">Password</label>
+                    <input type="password" id="password" placeholder="Password">
+                    <i class="fas fa-eye" id="togglePassword"></i>
+                </div>
+                <button id="login-btn">LOGIN</button>
+            </div>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="dashboard-screen" class="screen hidden">
+            <header>
+                <i class="fas fa-bars"></i>
+                <h2>Dashboard</h2>
+                <i class="fas fa-ellipsis-v"></i>
+            </header>
+            <div class="dashboard-grid">
+                <div class="card" onclick="showScreen('add-student-screen')">
+                    <i class="fas fa-user-plus blue-icon"></i>
+                    <p>Add Student</p>
+                </div>
+                <div class="card" onclick="showScreen('view-students-screen')">
+                    <i class="fas fa-list green-icon"></i>
+                    <p>View Students</p>
+                </div>
+                <div class="card" onclick="showScreen('update-student-screen-initial')">
+                    <i class="fas fa-pencil-alt orange-icon"></i>
+                    <p>Update Student</p>
+                </div>
+                <div class="card" onclick="showScreen('delete-student-screen-initial')">
+                    <i class="fas fa-trash red-icon"></i>
+                    <p>Delete Student</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Student Screen -->
+        <section id="add-student-screen" class="screen hidden">
+            <header>
+                <i class="fas fa-arrow-left" onclick="showScreen('dashboard-screen')"></i>
+                <h2>Add Student</h2>
+            </header>
+            <div class="form-container">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="add-name">
+                </div>
+                <div class="form-group">
+                    <label>Register Number</label>
+                    <input type="text" id="add-reg-no">
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <select id="add-dept">
+                        <option value="CSE">CSE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EEE">EEE</option>
+                        <option value="MECH">MECH</option>
+                        <option value="CIVIL">CIVIL</option>
+                        <option value="IT">IT</option>
+                        <option value="AERO">AERO</option>
+                        <option value="AUTO">AUTO</option>
+                        <option value="BIOTECH">BIOTECH</option>
+                        <option value="CHEM">CHEM</option>
+                        <option value="AGRI">AGRI</option>
+                        <option value="AI & DS">AI & DS</option>
+                        <option value="BME">BME</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="add-phone">
+                </div>
+                <button class="action-btn" onclick="addStudent()">SAVE</button>
+            </div>
+        </section>
+
+        <!-- View Students Screen -->
+        <section id="view-students-screen" class="screen hidden">
+            <header>
+                <i class="fas fa-arrow-left" onclick="showScreen('dashboard-screen')"></i>
+                <h2>View Students</h2>
+            </header>
+            <div id="student-list" class="list-container">
+                <!-- Students will be listed here -->
+            </div>
+        </section>
+
+        <!-- Update Student Screen (Search/List to update) -->
+         <section id="update-student-screen-initial" class="screen hidden">
+            <header>
+                <i class="fas fa-arrow-left" onclick="showScreen('dashboard-screen')"></i>
+                <h2>Update Student</h2>
+            </header>
+            <p style="padding: 1rem;">Select a student to update:</p>
+            <div id="update-student-list" class="list-container">
+                <!-- Students will be listed here for update selection -->
+            </div>
+        </section>
+
+        <!-- Update Student Form Screen -->
+        <section id="update-student-form-screen" class="screen hidden">
+            <header>
+                <i class="fas fa-arrow-left" onclick="showScreen('update-student-screen-initial')"></i>
+                <h2>Update Student</h2>
+            </header>
+            <div class="form-container">
+                <input type="hidden" id="update-index">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="update-name">
+                </div>
+                <div class="form-group">
+                    <label>Register Number</label>
+                    <input type="text" id="update-reg-no">
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <select id="update-dept">
+                        <option value="CSE">CSE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EEE">EEE</option>
+                        <option value="MECH">MECH</option>
+                        <option value="CIVIL">CIVIL</option>
+                        <option value="IT">IT</option>
+                        <option value="AERO">AERO</option>
+                        <option value="AUTO">AUTO</option>
+                        <option value="BIOTECH">BIOTECH</option>
+                        <option value="CHEM">CHEM</option>
+                        <option value="AGRI">AGRI</option>
+                        <option value="AI & DS">AI & DS</option>
+                        <option value="BME">BME</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="update-phone">
+                </div>
+                <button class="action-btn" onclick="saveUpdate()">UPDATE</button>
+            </div>
+        </section>
+
+        <!-- Delete Student Screen (Initial list) -->
+        <section id="delete-student-screen-initial" class="screen hidden">
+            <header>
+                <i class="fas fa-arrow-left" onclick="showScreen('dashboard-screen')"></i>
+                <h2>View Students</h2>
+            </header>
+            <div id="delete-student-list" class="list-container">
+                <!-- Students will be listed here -->
+            </div>
+        </section>
+
+        <!-- Delete Confirmation Modal -->
+        <div id="delete-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Delete Student</h3>
+                <p id="delete-confirm-text">Are you sure you want to delete?</p>
+                <div class="modal-actions">
+                    <button class="cancel-btn" onclick="closeDeleteModal()">CANCEL</button>
+                    <button class="delete-btn" id="confirm-delete-btn">DELETE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
